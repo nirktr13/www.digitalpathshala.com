@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Official Admit Card - Digital Pathshala Katihar</title>
+
+<style>
+@page { size:A4; margin:12mm; }
+
+body{
+margin:0;
+padding:0;
+background:#eaeaea;
+font-family:'Segoe UI',sans-serif;
+}
+
+.card{
+width:210mm;
+min-height:297mm;
+margin:auto;
+background:#fff;
+padding:35px;
+box-sizing:border-box;
+position:relative;
+overflow:hidden;
+border:2px solid #000;
+}
+
+/* Watermark */
+.watermark{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+opacity:0.05;
+width:65%;
+z-index:0;
+}
+.watermark img{width:100%;}
+
+/* Admit No */
+.top-number{
+position:absolute;
+top:15px;
+right:25px;
+font-weight:600;
+font-size:14px;
+}
+
+/* Header */
+.header{text-align:center; position:relative; z-index:5;}
+
+.header h1{
+margin:0;
+font-size:32px;
+border-bottom:3px solid #000;
+display:inline-block;
+padding-bottom:5px;
+color:#d32f2f;
+}
+
+.subline{margin-top:5px;font-size:15px;}
+.address{margin-top:5px;}
+
+.contact-line{
+margin-top:8px;
+font-size:14px;
+font-weight:500;
+}
+
+.divider{
+margin-top:8px;
+border-top:2px solid #000;
+width:100%;
+}
+
+.court-line{
+margin-top:8px;
+font-weight:bold;
+border-bottom:3px solid #000;
+display:inline-block;
+padding-bottom:3px;
+}
+
+.admit-main{
+margin-top:15px;
+font-weight:bold;
+font-size:18px;
+}
+
+.session{
+margin-top:8px;
+font-weight:600;
+}
+
+/* Photo */
+.photo-box{
+position:absolute;
+right:40px;
+top:260px;
+width:130px;
+height:160px;
+border:2px solid #000;
+z-index:5;
+}
+.photo-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Info */
+.info{
+margin-top:80px;
+position:relative;
+z-index:5;
+}
+.info p{margin:10px 0;}
+label{
+font-weight:600;
+width:170px;
+display:inline-block;
+}
+input{
+border:none;
+border-bottom:1px solid #000;
+padding:4px;
+outline:none;
+}
+
+/* Table */
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:30px;
+z-index:5;
+position:relative;
+}
+th,td{
+border:1px solid #000;
+padding:8px;
+text-align:center;
+}
+
+/* Rules */
+.rules{
+margin-top:40px;
+font-size:14px;
+line-height:1.6;
+z-index:5;
+position:relative;
+}
+
+/* Signature */
+.signature{
+margin-top:50px;
+display:flex;
+justify-content:space-between;
+z-index:5;
+position:relative;
+}
+.sig-box{
+width:220px;
+text-align:center;
+}
+.sig-box img{
+height:60px;
+display:block;
+margin:auto;
+}
+
+/* Print Hide */
+@media print{
+.no-print{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="watermark">
+<img id="watermarkPreview">
+</div>
+
+<div class="top-number">
+Admit Card No: <span id="admitNo"></span>
+</div>
+
+<div class="header">
+
+<h1>DIGITAL PATHSHALA, KATIHAR</h1>
+
+<div class="subline">
+(This School is a wing of Adani International School, affiliated to CBSE, New Delhi having)
+</div>
+
+<div class="address">
+(Rajendra Gram, LIC Road, Katihar - 854105)
+</div>
+
+<div class="contact-line">
+Phone: +91 95728 06663 &nbsp;&nbsp;&nbsp;&nbsp;
+Email: digitalpathshala497@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;
+School Code: 331176
+</div>
+
+<div class="divider"></div>
+
+<div class="court-line">COURT</div>
+
+<div class="admit-main">
+OFFICIAL EXAMINATION ADMIT CARD
+</div>
+
+<div class="session">
+ANNUAL EXAMINATION SESSION 2025–26
+</div>
+
+</div>
+
+<div class="no-print" style="margin-top:10px;">
+Upload Watermark: <input type="file" onchange="loadImage(event,'watermarkPreview',this)">
+Upload Photo: <input type="file" onchange="loadImage(event,'photoPreview',this)">
+</div>
+
+<div class="photo-box">
+<img id="photoPreview">
+</div>
+
+<div class="info">
+<p><label>Student Name:</label> <input type="text" onblur="lockField(this)"></p>
+<p><label>Father's Name:</label> <input type="text" onblur="lockField(this)"></p>
+<p><label>Mother's Name:</label> <input type="text" onblur="lockField(this)"></p>
+<p><label>Date of Birth:</label> <input type="date" onchange="formatDate(this)"></p>
+<p><label>Class:</label> <input type="text" onblur="lockField(this)"></p>
+<p><label>Roll Number:</label> <input type="text" onblur="lockField(this)"></p>
+</div>
+
+<table id="subjectTable">
+<tr>
+<th>No.</th>
+<th>Subject</th>
+<th>Date</th>
+<th>Time</th>
+</tr>
+</table>
+
+<button class="no-print" onclick="addRow()">Add Subject</button>
+
+<div class="rules">
+<b>Examination Instructions:</b>
+<ul>
+<li>You must carry your Admit Card and a valid Photo ID and arrive at least 15 minutes before exam time.</li>
+<li>Electronic gadgets like mobile phones or smartwatches are strictly prohibited.</li>
+<li>Bring only Blue or Black ball pen and necessary stationery.</li>
+<li>Fill your Roll Number carefully and sign answer sheet properly.</li>
+<li>Maintain discipline. Cheating can lead to cancellation of paper.</li>
+</ul>
+</div>
+
+<div class="signature">
+<div class="sig-box">
+<img id="controllerSign">
+<div class="no-print">
+<input type="file" onchange="loadImage(event,'controllerSign',this)">
+</div>
+<div style="border-top:1px solid #000;margin-top:10px;">
+Controller of Examination
+</div>
+</div>
+
+<div class="sig-box">
+<img id="principalSign">
+<div class="no-print">
+<input type="file" onchange="loadImage(event,'principalSign',this)">
+</div>
+<div style="border-top:1px solid #000;margin-top:10px;">
+Principal
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="no-print" style="text-align:center; margin:25px;">
+<button onclick="window.print()" style="padding:10px 25px;font-size:15px;font-weight:600;border:2px solid #000;background:#fff;cursor:pointer;border-radius:6px;">
+Print / Save as PDF
+</button>
+</div>
+
+<script>
+
+document.getElementById("admitNo").innerText =
+"DPK-" + Math.floor(100000 + Math.random()*900000);
+
+function loadImage(event,id,input){
+document.getElementById(id).src =
+URL.createObjectURL(event.target.files[0]);
+input.style.display="none";
+}
+
+function lockField(field){
+if(field.value!==""){
+field.outerHTML="<span>"+field.value+"</span>";
+}
+}
+
+function formatDate(input){
+if(input.value!==""){
+let d=new Date(input.value);
+let options={day:'2-digit',month:'long',year:'numeric'};
+input.outerHTML="<span>"+d.toLocaleDateString('en-GB',options)+"</span>";
+}
+}
+
+function formatTime(input){
+if(input.value!==""){
+let [h,m]=input.value.split(":");
+let ampm=h>=12?"PM":"AM";
+h=h%12; h=h?h:12;
+input.outerHTML="<span>"+h+":"+m+" "+ampm+"</span>";
+}
+}
+
+function addRow(){
+let table=document.getElementById("subjectTable");
+let rowCount=table.rows.length;
+let row=table.insertRow();
+row.innerHTML=`
+<td>${rowCount}</td>
+<td><input type="text" onblur="lockField(this)"></td>
+<td><input type="date" onchange="formatDate(this)"></td>
+<td><input type="time" onchange="formatTime(this)"></td>
+`;
+}
+
+</script>
+
+</body>
+</html>
